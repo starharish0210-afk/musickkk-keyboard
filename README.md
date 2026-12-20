@@ -18,7 +18,7 @@ I wanted to learn PCB design properly using KiCad, and I followed Kai Pereira's 
 
 I designed my own key layout, added the extra controls and worked on the silkscreen art too. This project helped me learn how the schematic, footprints, wiring and PCB layout all come together.
 
-<img width="347" height="387" alt="image" src="https://github.com/user-attachments/assets/825b7f2f-ce8c-44bb-9ab6-33ac71f4eab2" />
+<img width="347" height="387" alt="Schematic" src="https://github.com/user-attachments/assets/825b7f2f-ce8c-44bb-9ab6-33ac71f4eab2" />
 <img width="404" height="281" alt="image" src="https://github.com/user-attachments/assets/bc080ec7-6247-4fa0-8241-6c099c1df189" />
 <img width="632" height="232" alt="image" src="https://github.com/user-attachments/assets/31f180b0-7578-460d-83c5-996e96f4f6cf" />
 <img width="375" height="256" alt="image" src="https://github.com/user-attachments/assets/8309ce9c-768f-4d19-9b2c-e21be6902c45" />
