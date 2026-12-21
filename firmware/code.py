@@ -25,8 +25,8 @@ for pin in key_pins:
     keys.append(key)
 key_was_down = [False] * 7
 
-# 3 switches (GP4, GP5, GP6), other leg goes to ground
-switch_pins = [board.IO4, board.IO5, board.IO6]
+# 3 switches (SWITCH 1 = GP3, SWITCH 2 = GP4, SWITCH 3 = GP6), other leg goes to ground
+switch_pins = [board.IO3, board.IO4, board.IO6]
 switch_notes = [72, 73, 74]
 
 switches = []
@@ -37,18 +37,18 @@ for pin in switch_pins:
     switches.append(sw)
 switch_was_down = [False] * 3
 
-# sliders (GP2 and GP1)
-sliders = [analogio.AnalogIn(board.IO2), analogio.AnalogIn(board.IO1)]
+# sliders (SLIDER_1 = GP1, SLIDER_2 = GP2)
+sliders = [analogio.AnalogIn(board.IO1), analogio.AnalogIn(board.IO2)]
 slider_cc = [20, 21]
 slider_last = [0, 0]
 
-# encoder on TX and RX, turning it changes the volume
+# encoder on TX (ENC1_A, GPIO43) and RX (ENC1_B, GPIO44), turning it changes the volume
 encoder = rotaryio.IncrementalEncoder(board.TX, board.RX)
 last_position = encoder.position
 volume = 64
 
-# 3 leds on GP3
-pixels = neopixel.NeoPixel(board.IO3, 3, brightness=0.3, pixel_order=neopixel.GRB)
+# 3 leds on GP5
+pixels = neopixel.NeoPixel(board.IO5, 3, brightness=0.3, pixel_order=neopixel.GRB)
 
 while True:
     # touch keys
@@ -66,28 +66,3 @@ while True:
         if down and not switch_was_down[i]:
             midi.send(NoteOn(switch_notes[i], 100))
         if not down and switch_was_down[i]:
-            midi.send(NoteOff(switch_notes[i], 0))
-        switch_was_down[i] = down
-
-    # sliders (adc is 0 to 65535, midi is 0 to 127)
-    for i in range(2):
-        value = sliders[i].value * 127 // 65535
-        if abs(value - slider_last[i]) > 1:
-            slider_last[i] = value
-            midi.send(ControlChange(slider_cc[i], value))
-
-    # encoder
-    position = encoder.position
-    if position != last_position:
-        volume = volume + (position - last_position) * 2
-        volume = max(0, min(127, volume))
-        last_position = position
-        midi.send(ControlChange(7, volume))
-
-    # leds light up when any key or switch is pressed
-    if any(key_was_down) or any(switch_was_down):
-        pixels.fill((0, 80, 255))
-    else:
-        pixels.fill((0, 0, 20))
-
-    time.sleep(0.005)
